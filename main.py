@@ -13,13 +13,18 @@ NOTE = (
 )
 
 OUTPUT_PATH = "/output/entry.txt"
+NOTE_ENCODING = "utf-8"
+
+
+def write_note() -> None:
+    out_dir = os.path.dirname(OUTPUT_PATH) or "."
+    os.makedirs(out_dir, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding=NOTE_ENCODING) as handle:
+        handle.write(NOTE)
 
 
 def main() -> None:
-    out_dir = os.path.dirname(OUTPUT_PATH) or "."
-    os.makedirs(out_dir, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(NOTE)
+    write_note()
 
 
 if __name__ == "__main__":
